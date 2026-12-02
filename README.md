@@ -83,7 +83,7 @@ In Excel: filter `human_reply` = YES to get the 272 human replies; a pivot table
 ## Things to know before analysing
 
 - `wikipedia_editions` blank is **not** zero: blank means no Wikidata entity could be confirmed, so nothing was measured. Zero means a confirmed entity with no article.
-- There are two type classifications: `institution_type` (assigned by hand, used in most charts) and `index_type` (8 types, used with the prominence index). They do not coincide exactly: 430 museums by the first, 483 by the second.
+- There are two type classifications: `institution_type` (assigned by hand, used in most charts) and `index_type` (8 types, used with the prominence index). They do not coincide exactly: `index_type` is broader. Its MUSEUM type holds all 430 hand-assigned museums plus 53 museum-like institutions that `institution_type` lists separately (private and public collections, photography museums, sculpture parks and similar), 483 in all.
 - There are two “flagship” notions: `reference_flagship` (119 rows matching the hand-written list) and `quadrant` = flagship (128 rows high on both prominence and capacity).
 - Overdue promises are counted as of 16 November 2026 (`promise_days_overdue_asof_2026-11-16`). To recount for another date: that date minus `promise_deadline`, for rows where `promise_timeliness` is “No human reply after fixed deadline”.
 - Observation closed on 3 December 2025. One later human reply (22 June 2026, 294 days after the letter) is not included.
