@@ -1,6 +1,6 @@
 # UNFORTUNATELY — what 4,269 art institutions answered
 
-**Study.** One letter of introduction was sent individually to 4,269 art institutions in 91 countries between 13 January and 2 December 2025. Every outgoing message was timestamped; every reply was coded by hand.
+**Study.** A letter of introduction, in five versions over the year, was sent individually to 4,269 art institutions in 91 countries between 13 January and 2 December 2025. Every outgoing message was timestamped; every reply was coded by hand.
 
 **Author.** Pavlo Kulyk · chaotism.art
 **Version.** v2026.11.2, 2 December 2026 · DOI [10.5281/zenodo.24282476](https://doi.org/10.5281/zenodo.24282476) (resolves to the latest version)
