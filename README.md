@@ -195,6 +195,6 @@ Machine-readable metadata is in `CITATION.cff`.
 
 | Version | Date | DOI | Changes |
 |---|---|---|---|
-| v2026.11.2 | 2 December 2026 | assigned by Zenodo | Chart 20 (`20_lengths_by_country`) redrawn: the median bar and the mean dot now sit in separate lanes, so the dot no longer touches or covers the bar; median labels are rounded instead of truncated (341.5 is shown as 342). Data unchanged. |
+| v2026.11.2 | 2 December 2026 | [10.5281/zenodo.24749855](https://doi.org/10.5281/zenodo.24749855) | Chart 20 (`20_lengths_by_country`) redrawn: the median bar and the mean dot now sit in separate lanes, so the dot no longer touches or covers the bar; median labels are rounded instead of truncated (341.5 is shown as 342). Data unchanged. |
 | v2026.11.1 | 25 November 2026 | [10.5281/zenodo.24518143](https://doi.org/10.5281/zenodo.24518143) | Chart 33 (`33_mangled_names`) redrawn: each card is as wide as its name, so a long name no longer spills into the next card. Data unchanged. |
 | v2026.11 | 16 November 2026 | [10.5281/zenodo.24282477](https://doi.org/10.5281/zenodo.24282477) | First public release. |
