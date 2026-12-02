@@ -462,23 +462,26 @@ fig.tight_layout(); save(fig,"18_lengths")
 # ============================================================ 20 lengths by country
 lc=H.groupby("Country")["reply_chars"].agg(["count","median","mean"])
 lc=lc[lc["count"]>=5].sort_values("median")
-fig, ax=plt.subplots(figsize=(9.6,5.4))
-y=np.arange(len(lc))[::-1]
-ax.barh(y, lc["median"], height=0.6, color=PINK, label="median")
-ax.plot(lc["mean"].values, y, "o", color=INK, ms=6, label="mean")
-# The label goes after whichever mark is further right. It used to sit just
-# past the end of the bar, but the mean of a skewed distribution is almost
-# always to the right of its median, so the dot landed on top of the text in
-# every country where replies are long-tailed — which is most of them.
-gap = max(lc["median"].max(), lc["mean"].max()) * 0.02
+# Two lanes per country: the median bar on top and the mean dot just below it,
+# with clear space between them. In the first layout the dot shared the bar's
+# line and landed on the bar wherever the mean was close to or below the
+# median (UAE). The x-positions are unchanged. Median labels are rounded
+# (341.5 -> 342), not truncated, so they match the numbers in the report text.
+BAR_Y, BAR_H, DOT_Y = 0.17, 0.40, -0.30
+fig, ax=plt.subplots(figsize=(9.6,6.4))
+y=np.arange(len(lc))[::-1].astype(float)
+ax.barh(y+BAR_Y, lc["median"], height=BAR_H, color=PINK, label="median")
+ax.plot(lc["mean"].values, y+DOT_Y, "o", color=INK, ms=6, label="mean")
+xmax=max(lc["median"].max(), lc["mean"].max())
+gap=xmax*0.012
 for yi,(nm,row) in zip(y, lc.iterrows()):
-    ax.text(max(row["median"], row["mean"]) + gap, yi,
-            f"{int(row['median'])}  (n={int(row['count'])})",
+    ax.text(row["median"]+gap, yi+BAR_Y, f"{row['median']:.0f}  (n={int(row['count'])})",
             va="center", fontsize=9.5, fontweight="bold")
-ax.set_yticks(y); ax.set_yticklabels(lc.index, fontsize=10.5)
+ax.set_yticks(y+(BAR_Y+DOT_Y)/2); ax.set_yticklabels(lc.index, fontsize=10.5)
+ax.set_ylim(y.min()-0.75, y.max()+0.75)
 ax.set_xlabel("Characters (signature stripped)")
 ax.legend(frameon=False, fontsize=10, loc="upper right")
-ax.set_xlim(0, max(lc["median"].max(), lc["mean"].max())*1.28)
+ax.set_xlim(0, xmax*1.28)
 title(ax,"Length of the human reply by country",
       "Median (bar) and mean (dot) reply length, signature removed. Countries with ≥ 5 human replies.")
 fig.tight_layout(); save(fig,"20_lengths_by_country")
